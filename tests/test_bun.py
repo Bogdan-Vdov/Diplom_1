@@ -4,11 +4,12 @@ import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from praktikum.bun import Bun
+from tests.data import BUN_DATA
 
 
 class TestBun:
     def setup_method(self):
-        self.bun = Bun("Булочка", 100.0)
+        self.bun = Bun(BUN_DATA[3][0], BUN_DATA[3][1])
     
     def test_get_name(self):
         """Тестируем получение названия булочки"""
@@ -18,11 +19,7 @@ class TestBun:
         """Тестируем получение цены булочки"""
         assert self.bun.get_price() == 100.0
     
-    @pytest.mark.parametrize("name,price", [
-        ("Ржаная булочка", 150.0),
-        ("Булочка с кунжутом", 120.0),
-        ("Белая булочка", 90.0)
-    ])
+    @pytest.mark.parametrize("name,price", BUN_DATA[:3])
     def test_bun_initialization(self, name, price):
         """Тестируем инициализацию булочки с разными параметрами"""
         bun = Bun(name, price)

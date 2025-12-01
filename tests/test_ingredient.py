@@ -4,11 +4,12 @@ import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from praktikum.ingredient import Ingredient
+from tests.data import INGREDIENT_DATA
 
 
 class TestIngredient:
     def setup_method(self):
-        self.ingredient = Ingredient("FILLING", "Сыр", 50.0)
+        self.ingredient = Ingredient(INGREDIENT_DATA[0][0], INGREDIENT_DATA[0][1], INGREDIENT_DATA[0][2])
     
     def test_get_price(self):
         """Тестируем получение цены ингредиента"""
@@ -22,12 +23,7 @@ class TestIngredient:
         """Тестируем получение типа ингредиента"""
         assert self.ingredient.get_type() == "FILLING"
     
-    @pytest.mark.parametrize("ingredient_type,name,price", [
-        ("FILLING", "Сыр", 50.0),
-        ("SAUCE", "Соус", 30.0),
-        ("FILLING", "Котлета", 100.0),
-        ("SAUCE", "Горчица", 10.0)
-    ])
+    @pytest.mark.parametrize("ingredient_type,name,price", INGREDIENT_DATA)
     def test_ingredient_initialization(self, ingredient_type, name, price):
         """Тестируем инициализацию ингредиента с разными параметрами"""
         ingredient = Ingredient(ingredient_type, name, price)

@@ -131,8 +131,6 @@ class TestBurger:
         
         receipt = self.burger.get_receipt()
         
-        # Проверяем, что чек содержит правильные строки
-        assert f"(==== {bun_name} ====)" in receipt
-        assert "= filling Сыр =" in receipt
-        assert "= sauce Соус =" in receipt
-        assert "Price: 280.0" in receipt
+        # Проверяем полное соответствие чека
+        expected_receipt = f"(==== {bun_name} ====)\n= filling Сыр =\n= sauce Соус =\n(==== {bun_name} ====)\n\nPrice: 280.0"
+        assert receipt == expected_receipt
